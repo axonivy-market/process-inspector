@@ -14,6 +14,7 @@ import com.axonivy.utils.process.inspector.demo.constant.UseCase;
 import com.axonivy.utils.process.inspector.demo.helper.DateTimeHelper;
 import com.axonivy.utils.process.inspector.model.DetectedAlternative;
 import com.axonivy.utils.process.inspector.model.DetectedElement;
+import com.axonivy.utils.process.inspector.model.DetectedTask;
 
 import ch.ivyteam.ivy.process.model.Process;
 import ch.ivyteam.ivy.process.model.connector.SequenceFlow;
@@ -29,7 +30,7 @@ public class Analyzer {
 	private List<SingleTaskCreator> elements;
 	private FindType findType;
 	private SingleTaskCreator startElement;
-	private List<DetectedElement> tasks;
+	private List<DetectedTask> tasks;
 	private Duration totalDuration;
 	private long executionTime;
 	private List<DetectedAlternative> alternatives;
@@ -105,11 +106,11 @@ public class Analyzer {
 		this.useCase = useCase;
 	}
 
-	public List<DetectedElement> getTasks() {
+	public List<DetectedTask> getTasks() {
 		return tasks;
 	}
 
-	public void setTasks(List<DetectedElement> tasks) {
+	public void setTasks(List<DetectedTask> tasks) {
 		this.tasks = tasks;
 	}
 

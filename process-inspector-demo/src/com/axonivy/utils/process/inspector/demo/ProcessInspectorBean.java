@@ -126,7 +126,7 @@ public class ProcessInspectorBean {
 		}
 	}
 
-	public List<DetectedElement> getDetectedTask() throws Exception {
+	public List<DetectedTask> getDetectedTask() throws Exception {
 		UseCase useCase = selectedAnalyzer.getUseCase();
 		String flowName = selectedAnalyzer.getFlowName();
 		SingleTaskCreator startElement = selectedAnalyzer.getStartElement();
@@ -143,7 +143,7 @@ public class ProcessInspectorBean {
 		long executionTime = System.currentTimeMillis() - startTime;
 		selectedAnalyzer.setExecutionTime(executionTime);
 
-		return detectedElements.stream().map(DetectedElement.class::cast).toList();
+		return detectedElements.stream().filter(DetectedTask.class::isInstance).map(DetectedTask.class::cast).toList();
 	}
 
 	public Duration getDetectedTaskCalculate() throws Exception {
