@@ -57,7 +57,9 @@
         { "id" : "f8", "to" : "f1", "label" : {
             "name" : "{success}"
           } },
-        { "id" : "f10", "to" : "f9", "via" : [ { "x" : 448, "y" : 184 } ] }
+        { "id" : "f10", "to" : "f9", "via" : [ { "x" : 448, "y" : 184 } ], "label" : {
+            "name" : "{external}"
+          } }
       ]
     }, {
       "id" : "f9",
@@ -186,8 +188,12 @@
         "labelOffset" : { "x" : 14, "y" : 34 }
       },
       "connect" : [
-        { "id" : "f29", "to" : "f30" },
-        { "id" : "f31", "to" : "f28" }
+        { "id" : "f29", "to" : "f30", "label" : {
+            "name" : "{external}"
+          } },
+        { "id" : "f31", "to" : "f28", "label" : {
+            "name" : "{mixed}"
+          } }
       ]
     }, {
       "id" : "f28",
