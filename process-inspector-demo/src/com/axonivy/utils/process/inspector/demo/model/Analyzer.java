@@ -57,6 +57,10 @@ public class Analyzer {
 		return process;
 	}
 
+	public String getProcessGuid() {
+		return process == null ? null : process.getPid().getProcessGuid();
+	}
+
 	public void setProcess(Process process) {
 		this.process = process;
 	}

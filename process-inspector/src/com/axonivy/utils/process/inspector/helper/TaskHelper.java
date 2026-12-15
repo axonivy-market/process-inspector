@@ -20,7 +20,7 @@ public class TaskHelper {
 	}
 	
 	public static BaseElement getBaseElementByPid(PID pid, IWorkflowProcessModelVersion pmv) {
-		var process =	ProcessLoader.of(pmv).loadById(pid.getProcessGuid());
+		var process = ProcessLoader.of(pmv.project()).loadById(pid.getProcessGuid());
 		return process.map(p -> p.search().pid(pid).findOneDeep())
 			.filter(Objects::nonNull)
 			.orElse(null);

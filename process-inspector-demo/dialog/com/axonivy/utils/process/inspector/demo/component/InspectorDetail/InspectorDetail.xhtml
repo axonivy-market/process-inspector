@@ -8,7 +8,7 @@
 	xmlns:p="primefaces"
 	xmlns:pe="primefaces.extensions">
 <cc:interface componentType="IvyComponent">
-	<cc:attribute name="inspector" required="true" />
+	<cc:attribute name="inspector" required="true" type="com.axonivy.utils.process.inspector.demo.model.Analyzer"/>
 </cc:interface>
 
 <cc:implementation>
@@ -16,7 +16,7 @@
 	<c:set var="inspector" value="#{cc.attrs.inspector}" />
 
 	<p:fieldset id="inspector-detail-fieldset" style="width: 100%"
-		legend="Process GUID: #{inspector.process.pid.processGuid}">
+		legend="Process GUID: #{inspector.processGuid}">
 		<p:panelGrid columns="6" layout="grid"
 			columnClasses="ui-grid-col-2, ui-grid-col-4, ui-grid-col-2, ui-grid-col-4"
 			contentStyleClass="ui-fluid">
