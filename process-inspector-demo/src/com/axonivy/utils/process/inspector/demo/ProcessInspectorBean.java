@@ -56,7 +56,9 @@ public class ProcessInspectorBean {
 	ProcessInspector processInspector;
 
 	public ProcessInspectorBean() {
-		this.processes = ProcessInspectorUtils.getAllProcesses();
+		this.processes = ProcessInspectorUtils.getAllProcesses().stream()
+				.filter(process -> process.getElements().stream().anyMatch(RequestStart.class::isInstance))
+				.toList();
 	}
 
 	public List<Process> getProcesses() {
