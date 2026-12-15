@@ -12,7 +12,3 @@ hs_err_pid*
 target/
 
 # ivy
-lib/mvn-deps/
-logs/
-src_dataClasses/
-src_wsproc/

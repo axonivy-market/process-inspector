@@ -11,8 +11,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import javax.annotation.PostConstruct;
-import javax.faces.event.AjaxBehaviorEvent;
+import jakarta.annotation.PostConstruct;
+import jakarta.faces.event.AjaxBehaviorEvent;
 
 import org.apache.commons.lang3.StringUtils;
 import org.primefaces.component.selectoneradio.SelectOneRadio;
@@ -56,7 +56,9 @@ public class ProcessInspectorBean {
 	ProcessInspector processInspector;
 
 	public ProcessInspectorBean() {
-		this.processes = ProcessInspectorUtils.getAllProcesses();
+		this.processes = ProcessInspectorUtils.getAllProcesses().stream()
+				.filter(process -> process.getElements().stream().anyMatch(RequestStart.class::isInstance))
+				.toList();
 	}
 
 	public List<Process> getProcesses() {
@@ -126,7 +128,7 @@ public class ProcessInspectorBean {
 		}
 	}
 
-	public List<DetectedElement> getDetectedTask() throws Exception {
+	public List<DetectedTask> getDetectedTask() throws Exception {
 		UseCase useCase = selectedAnalyzer.getUseCase();
 		String flowName = selectedAnalyzer.getFlowName();
 		SingleTaskCreator startElement = selectedAnalyzer.getStartElement();
@@ -143,7 +145,7 @@ public class ProcessInspectorBean {
 		long executionTime = System.currentTimeMillis() - startTime;
 		selectedAnalyzer.setExecutionTime(executionTime);
 
-		return detectedElements.stream().map(DetectedElement.class::cast).toList();
+		return detectedElements.stream().filter(DetectedTask.class::isInstance).map(DetectedTask.class::cast).toList();
 	}
 
 	public Duration getDetectedTaskCalculate() throws Exception {
