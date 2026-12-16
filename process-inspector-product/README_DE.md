@@ -1,95 +1,105 @@
-# Prozess Inspektor
+# Verarbeitet Inspektor
 
-Axon Ivy's Prozess Inspektor ist ein Tool, mit dem du die Fertigstellung eines Cases vorhersagen kannst. Die Vorhersage basiert auf den Standard-Dauern der Aufgaben, die in einem Workflow bearbeitet werden. Diese Standard-Dauern der Aufgaben müssen manuell konfiguriert werden.  
-  
-(1) Konfiguriere die Standarddauer der beteiligten Aufgaben direkt im Prozessmodell.  
-(2) Erstelle eine Liste aller Aufgaben im Prozess und deren vorhergesagtem Fertigstellungstermin.
+#Axon EfeusArbeitsgang Inspektor ist ein Tool jener erlaubt du zu prophezeien
+den Abschluss von einem Fall. Die Vorhersage ist gegründet auf den
+#voreingestellt #Dauer für Tasks verarbeitet herein #ein workflow. Dieser
+Vorgabe Task #Dauer müssen sein konfiguriert manuell.
+
+(1) Configure the default duration of the tasks involved directly in the process
+model.\
+(2) Create a list of all tasks in the process and their predicted completion
+date.
 
 ## Setup
 
-Im Projekt fügst du nur die Abhängigkeit in deine pom.xml hinzu und rufst die öffentlichen APIs auf.
+In dem Projekt, du zufügen nur die Kolonie herein eure pom.xml Und rufen
+öffentlich APIs
 
-**1. Abhängigkeit hinzufügen**
+**1. Füg zu Kolonie**
 ```XML
-	<dependency>
+<dependency>
 		<groupId>com.axonivy.utils.process.inspector</groupId>
 		<artifactId>process-inspector</artifactId>
 		<version>${process.inspector.version}</version>
 	</dependency>
 ```
-**2. Erstelle einen Inspector. Verwende eine Instanz für Berechnungen auf demselben Prozessmodell wieder. Der Prozess und das Startelement werden an jede Analysemethode übergeben.**
+**2. Create an inspector. Reuse one instance for calculations on the same
+process model. The process and start element are passed to each analysis
+method.**
 ```java
-	var processInspector = new AdvancedProcessInspector();
+var processInspector = new AdvancedProcessInspector();
 ```
-**3. Du kannst den Prozessfluss oder die Aufgabendauer anpassen**
+**3. You can customize the process flow or task duration**
 ```java
-	/**
-	 * Diese Methode kann verwendet werden, um den konfigurierten Pfad nach einem Alternativ-Gateway zu überschreiben.
+/**
+	 * This method can be used to override configured path taken after an alternative gateway.
 	 * @param processFlowOverrides
-	 * key: Element-ID + Task-Identifier (für die Unterstützung von Callable Sub-Processes müssen wir auch den Pfad der übergeordneten Elemente hinzufügen. In den ersten Versionen jedoch nicht nötig.)
-	 * value: gewählte Ausgangs-PID
+	 * key: element ID + task identifier (for support of callable sub-processes, we also need to add the path of parent elements. However, not needed in first versions.)
+	 * value: chosen output PID
 	 * @return
 	 */
 	public ProcessInspector setProcessFlowOverrides(Map<String, String> processFlowOverrides)
 
 	/**
-	 * Diese Methode kann verwendet werden, um die konfigurierte Aufgabendauer des Modells durch eigene Werte zu überschreiben.
+	 * This method can be used to override configured task duration of the model by own values.
 	 * @param durationOverrides
-	 * key: ElementTask (ElementTask.createSingle(pid) für eine Aufgabe oder ElementTask.createGateway(pid, taskId) für eine Aufgabe in einem Gateway verwenden)
-	 * value: neue Dauer
+	 * key: ElementTask (use ElementTask.createSingle(pid) for a task, or ElementTask.createGateway(pid, taskId) for a task in a gateway)
+	 * value: new duration
 	 * @return
 	 */
 	public ProcessInspector setDurationOverrides(Map<ElementTask, Duration> durationOverrides)
 
 	/**
-	 * Standardmäßig deaktiviert.
-	 * Wenn diese Option aktiviert ist, fügt der Process Inspector auch alle Alternativ-Elemente zum Ergebnis hinzu.
-	 * Diese Option wirkt sich auf die Methoden findTasksOnPath und findAllTasks aus. Beide Methoden durchlaufen den Prozess wie gewohnt.
-	 * Wenn ein Alternativ-Element umgangen wird, wird es der Ergebnisliste hinzugefügt.
+	 * Disabled by default.
+	 * If this option is enabled, the Process Inspector will also add all alternative elements to the result.
+	 * This option will affect findTasksOnPath as well as findAllTasks method. Both methods will traverse the process as usual.
+	 * When it bypasses an alternative element, it will be added to the result list.
 	 */
 	public void enableDescribeAlternativeElements()
 	public void disableDescribeAlternativeElements()
-``` 
-**4. Du kannst `findAllTasks`, `findTasksOnPath`, `calculateWorstCaseDuration` und `calculateDurationOfPath` aufrufen, um deinen Prozess zu analysieren.**
+```
+**4. Du kannst rufen `findAllTasks`, `findTasksOnPath`,
+`calculateWorstCaseDuration` `calculateDurationOfPath` zu analysieren euren
+Arbeitsgang.**
 ```java
-	/**
-	 * Gibt eine Liste aller Aufgaben im Prozess zurück, die vom Startelement aus erreicht werden können.
-	 * @param startAtElement - Element, an dem die Durchquerung des Prozesses beginnt
-	 * @param useCase - Use Case, der zum Lesen der Dauerwerte verwendet werden soll. Dauern werden auf 0 gesetzt, falls nichts angegeben ist.
-	 * Ist er null, wird die erste konfigurierte Dauerzeile verwendet
+/**
+	 * Return a list of all tasks in the process which can be reached from the starting element.
+	 * @param startAtElement - Element where we start traversing the process
+	 * @param useCase - Use case that should be used to read duration values. Durations will be set to 0 in case not provided.
+	 * If it is null, it will get first duration configure line
 	 * @throws Exception
 	 */
 	public List<DetectedElement> findAllTasks(BaseElement startAtElement, Enum<?> useCase) throws Exception
 
 	/**
-	 * Gibt eine Liste aller Aufgaben zurück, die erstellt werden, wenn der Prozess dem markierten Fluss folgt.
-	 * @param startAtElement - Element, an dem die Durchquerung des Prozesses beginnt
-	 * @param useCase - Use Case, der zum Lesen der Dauerwerte verwendet werden soll. Dauern werden auf 0 gesetzt, falls nichts angegeben ist.
-	 * Ist er null, wird die erste konfigurierte Dauerzeile verwendet
-	 * @param flowName - Tag-Name, dem wir an Alternativ-Gateways folgen möchten.
+	 * Return a list of all tasks which are created when process follows the tagged flow.
+	 * @param startAtElement - Element where we start traversing the process
+	 * @param useCase - Use case that should be used to read duration values. Durations will be set to 0 in case not provided.
+	 * If it is null, it will get first duration configure line
+	 * @param flowName - Tag name we want to follow at alternative gateways.
 	 * @throws Exception
 	 */
 	public List<DetectedElement> findTasksOnPath(BaseElement startAtElement, Enum<?> useCase, String flowName) throws Exception
 
 	/**
-	 * Diese Methode kann verwendet werden, um die erwartete Worst-Case-Dauer von einem Startpunkt im Prozess zu berechnen, bis alle Aufgaben erledigt sind und das Prozessende erreicht ist.
-	 * Bei parallelen Prozessflüssen wird immer der „kritische Pfad“ verwendet (also der Pfad mit der längeren Dauer).
-	 * @param startElement - Element, an dem die Durchquerung des Prozesses beginnt
-	 * @param useCase - Use Case, der zum Lesen der Dauerwerte verwendet werden soll. Dauern werden auf 0 gesetzt, falls nichts angegeben ist.
-	 * Ist er null, wird die erste konfigurierte Dauerzeile verwendet
+	 * This method can be used to calculate expected worst case duration from a starting point in a process until all task are done and end of process is reached.
+	 * In case of parallel process flows, it will always use the “critical path” (which means path with longer duration).
+	 * @param startElement - Element where we start traversing the process
+	 * @param useCase - Use case that should be used to read duration values. Durations will be set to 0 in case not provided.
+	 * If it is null, it will get first duration configure line
 	 * @throws Exception
 	 */
 	public Duration calculateWorstCaseDuration(BaseElement startElement, Enum<?> useCase) throws Exception
 
 	/**
-	 * Diese Methode kann verwendet werden, um die erwartete Dauer von einem Startpunkt aus zu berechnen,
-	 * indem ein benannter Fluss oder der Standardfluss verwendet wird. Für parallele Segmente des Prozesses
-	 * wird weiterhin der „kritische Pfad“ verwendet (gleiche Logik wie bei der Worst-Case-Dauer).
+	 * This method can be used to calculate expected duration from a starting point
+	 * using a named flow or default flow. For parallel segments of the process, it
+	 * will still use the “critical path” (same logic like worst case duration).
 	 * 
-	 * @param startElement - Element, an dem die Durchquerung des Prozesses beginnt
-	 * @param useCase      - Use Case, der zum Lesen der Dauerwerte verwendet werden soll.
-	 *                     Dauern werden auf 0 gesetzt, falls nichts angegeben ist.
-	 * @param flowName     - Tag-Name, dem wir an Alternativ-Gateways folgen möchten.
+	 * @param startElement - Element where we start traversing the process
+	 * @param useCase      - Use case that should be used to read duration values.
+	 *                     Durations will be set to 0 in case not provided.
+	 * @param flowName     - Tag name we want to follow at alternative gateways.
 	 * @return
 	 * @throws Exception
 	 */
@@ -98,38 +108,40 @@ Im Projekt fügst du nur die Abhängigkeit in deine pom.xml hinzu und rufst die 
 
 ### Beispiel
 
-- Jetzt üben wir, wie du den Prozess unten mit einigen Szenarien analysierst.
- ![process-inspector-demo](images/exampleWorkflow.png)
- 
-**1. Wie analysierst du den Workflow auf Basis des Flow-Namens {external} mit dem Use Case BIGPROJECT?**
+- Jetzt wollen wir #einüben Wie den Arbeitsgang zu analysieren unten mit einigen
+  Szenarios. ![Verarbeiten-Inspektor-Demo](images/exampleWorkflow.png)
+
+**1. How to analyze the workflow based on the flow name {external} with use case
+BIGPROJECT?**
 ```java
-	// Wir erstellen einen neuen Process Inspector und verwenden an den Alternativen den flowName "external"
+// We create a new process inspector and use flowName "external" at the alternatives
 	var processInspector = new AdvancedProcessInspector();
 	List<DetectedElement> detectedTasks = processInspector.findTasksOnPath(start, UseCase.BIGPROJECT, "external");
-	
-	// Das Ergebnis ist die Liste der Aufgaben auf dem Pfad: Task A -> Task D -> Task1A -> Task K -> Task1B -> Task G -> Task F
-	// Am Alternativ-Element wird der Pfad anhand des Flow-Namens oder des Standardpfads gewählt (die Bedingung ist leer)  
-	// Die Dauer der Aufgabe basiert auf der Konfiguration BIGPROJECT. Also beträgt die Dauer von Task A 5 Stunden
+
+	// The result is list of task on path: Task A -> Task D -> Task1A -> Task K -> Task1B -> Task G -> Task F
+	// At the alternative, the path taken is based on the flow name or default path (the condition is empty)  
+	// The task's duration will be based on the configuration BIGPROJECT. So duration Task A is 5 hours
 ```
-	
-**2. Wie analysierst du den Workflow auf Basis eines Prozessfluss-Overrides?**
+
+**2. How to analyze the workflow based on the process flow override?**
 ```java
-	// Wir erstellen einen neuen Process Inspector und rufen findTasksOnPath mit flowName null auf.
-	// Grundsätzlich wird der Pfad nach dem Alternativ-Element anhand des Standardpfads gewählt. Wir überschreiben ihn aber mit der API setProcessFlowOverrides
+// We create a new process inspector and call findTasksOnPath with flowName null.
+	// Basically, the path taken after alternative will be based on default path. But we will override it by setProcessFlowOverrides API
 	var processInspector = new AdvancedProcessInspector();
 	var flowOverrides = new HashMap<String, String>();
-	flowOverrides.put("18E180A64355D4D9-f4", "18E180A64355D4D9-f13"); //alter1 -> Sequenzfluss {internal}\n{external}\n{mixed}
-	flowOverrides.put("18E180A64355D4D9-f12", "18E180A64355D4D9-f14"); //int/ext? -> Sequenzfluss {internal}
+	flowOverrides.put("18E180A64355D4D9-f4", "18E180A64355D4D9-f13"); //alter1 -> sequence flow {internal}\n{external}\n{mixed}
+	flowOverrides.put("18E180A64355D4D9-f12", "18E180A64355D4D9-f14"); //int/ext? -> sequence flow {internal}
 	processInspector.setProcessFlowOverrides(flowOverrides);
-		
+
 	List<DetectedElement> detectedTasks = processInspector.findTasksOnPath(start, null, null);
-	
-	// Das Ergebnis ist die Liste der Aufgaben auf dem Pfad: Task A -> Task C	
+
+	// The result is list of task on path: Task A -> Task C
 ```
 
 ## Demo
 
-- Wähle den Prozess und einige Konfigurationen aus, die für deine Analyse benötigt werden
-![process-inspector-demo](images/advancedProcessInspectorSelectionDemo.png)
-- Klicke auf den Button **Run**, um das Analyseergebnis zu erhalten
-![process-inspector-demo](images/advancedProcessInspectorResultDemo.png)
+- Wählt aus den Arbeitsgang und einige Konfiguration #welche braucht für eure
+  Auswertung
+  ![Verarbeiten-Inspektor-Demo](images/advancedProcessInspectorSelectionDemo.png)
+- Treffen das **Rennen** #zuknöpfen zu bekommen das Auswertung Resultat
+  ![Verarbeiten-Inspektor-Demo](images/advancedProcessInspectorResultDemo.png)
